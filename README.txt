@@ -2,9 +2,9 @@
 Contributors: cookifi
 Tags: GDPR, cookie banner, cookie, cookie consent, cookie notice
 Requires at least: 5.8
-Tested up to: 6.8
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +103,10 @@ For plugin-related issues, please use the WordPress.org support forum. For Cooki
 
 Simply deactivate and delete the plugin from the WordPress admin panel. All plugin settings will be removed automatically.
 
+= Does this plugin support WP Consent API? =
+
+Yes! When the [WP Consent API](https://wordpress.org/plugins/wp-consent-api/) plugin is installed, Cookifi automatically syncs consent status so other WordPress plugins can check consent via `wp_has_consent()`. This ensures seamless interoperability with analytics, marketing, and other plugins that respect user consent preferences.
+
 == Screenshots ==
 
 1. Plugin settings page - Easy configuration interface
@@ -111,6 +115,12 @@ Simply deactivate and delete the plugin from the WordPress admin panel. All plug
 4. Getting started guide - Step-by-step instructions
 
 == Changelog ==
+
+= 1.1.0 =
+* Tested up to WordPress 7.2
+* Documentation link now points to cooki.fi/docs
+* Added WP Consent API integration for interoperability with other WordPress plugins
+* Consent status now syncs automatically when WP Consent API plugin is installed
 
 = 1.0.0 =
 * Initial release
@@ -123,6 +133,9 @@ Simply deactivate and delete the plugin from the WordPress admin panel. All plug
 * Getting started guide
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Added WP Consent API integration for better interoperability with other WordPress plugins.
 
 = 1.0.0 =
 Initial release of Cookifi WordPress plugin.

@@ -3,7 +3,7 @@
  * Plugin Name: Cookifi – GDPR/CCPA Compliant Cookie Banner with Consent Mode & Geo Targeting
  * Plugin URI: https://cooki.fi
  * Description: Integrate Cookifi Consent Management Platform into your WordPress site. Easily comply with GDPR, CCPA, and other privacy regulations.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Cookifi
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('COOKIFI_VERSION', '1.0.0');
+define('COOKIFI_VERSION', '1.1.0');
 define('COOKIFI_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('COOKIFI_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('COOKIFI_PLUGIN_FILE', __FILE__);
@@ -26,6 +26,7 @@ define('COOKIFI_PLUGIN_FILE', __FILE__);
 // Include required files
 require_once COOKIFI_PLUGIN_DIR . 'includes/class-settings.php';
 require_once COOKIFI_PLUGIN_DIR . 'includes/class-script-injector.php';
+require_once COOKIFI_PLUGIN_DIR . 'includes/class-wp-consent-api.php';
 
 // Initialize the plugin
 function cookifi_cmp_init() {
@@ -36,6 +37,10 @@ function cookifi_cmp_init() {
     // Initialize script injector
     $injector = new Cookifi_Script_Injector();
     $injector->init();
+
+    // Initialize WP Consent API integration (registers Cookifi as compliant CMP)
+    $wp_consent_api = new Cookifi_WP_Consent_API();
+    $wp_consent_api->init();
 }
 add_action('plugins_loaded', 'cookifi_cmp_init');
 

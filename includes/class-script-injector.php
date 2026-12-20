@@ -57,6 +57,31 @@ class Cookifi_Script_Injector {
                 'before'
             );
         }
+
+        // Add WP Consent API integration if available
+        $this->maybe_add_wp_consent_api_integration();
+    }
+
+    /**
+     * Add WP Consent API integration script if the API is available
+     *
+     * This bridges Cookifi's consent events to the WP Consent API,
+     * allowing other plugins to check consent via wp_has_consent().
+     */
+    private function maybe_add_wp_consent_api_integration() {
+        // Check if WP Consent API is active
+        if (!function_exists('wp_set_consent')) {
+            return;
+        }
+
+        require_once COOKIFI_PLUGIN_DIR . 'includes/class-wp-consent-api.php';
+        $wp_consent_api = new Cookifi_WP_Consent_API();
+
+        wp_add_inline_script(
+            'cookifi-cmp',
+            $wp_consent_api->get_integration_script(),
+            'after'
+        );
     }
 
     /**

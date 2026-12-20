@@ -119,7 +119,7 @@ if (!defined('ABSPATH')) {
                         </a>
                     </li>
                     <li>
-                        <a href="https://docs.cooki.fi" target="_blank">
+                        <a href="https://cooki.fi/docs/" target="_blank">
                             <?php esc_html_e('Documentation', 'cookifi'); ?>
                         </a>
                     </li>
